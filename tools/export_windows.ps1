@@ -34,6 +34,8 @@ $exe = Join-Path $dir "$gameName.exe"
 $pack = Join-Path $dir "$gameName.pck"
 $logs = Join-Path $root 'artifacts/logs'
 New-Item -ItemType Directory -Force -Path $logs | Out-Null
+& $Godot --headless --path $root --import --log-file (Join-Path $logs 'import.log') | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Resource import failed. See artifacts/logs/import.log' }
 $log = Join-Path $logs "export-$Mode-$stamp.log"
 Write-Host "Exporting $gameName $version ($Mode) to $dir"
 & $Godot --headless --path $root --log-file $log "--export-$Mode" 'Windows Desktop' $exe | Out-Host

@@ -10,6 +10,22 @@
 
 [浏览器查看首批怪兽](docs/art/monster_catalog.html) · [怪兽分级与立绘](docs/art/monster_style.md)
 
+## 首次协作开发
+
+1. 安装 Godot 4.8 标准版和 Git。运行和编辑游戏无需安装 Blender。要导出 Windows 版本，请在 Godot 的导出模板管理器安装与引擎版本匹配的模板。
+2. 在 PowerShell 执行下列命令。使用自己的 GitHub 账号登录，私有仓库需要先获得访问权限。
+
+```powershell
+git clone https://github.com/xukai5235/DemonDice.git
+cd DemonDice
+.\启动工程.bat
+```
+
+3. 等待资源首次导入完成后按 F5。也可在 Godot 项目管理器中导入根目录的 `project.godot`。找不到引擎时将环境变量 `GODOT_BIN` 设为 Godot 可执行文件的完整路径。
+4. 从最新的 `main` 创建自己的分支，例如 `git switch -c feature/board-ui`。提交前执行 `.\tools\check.ps1`，推送分支后向 `main` 发起 Pull Request。没有写入权限时请联系仓库管理员或使用自己的 Fork。
+
+游戏使用的 PNG、GLB、OGG 和导入设置已随仓库提供。修改素材时一并提交相应的 `.import` 和 `.uid` 文件。引擎缓存、导出包、截图和 Blender 工作文件留在本机。
+
 ## 目录速查
 
 | 想找什么 | 先打开这里 |
@@ -93,4 +109,4 @@
 - [变更记录](CHANGELOG.md)
 - [旧原型说明](prototypes/v0_1/README.md)
 
-目前未初始化 Git 仓库。变更记录用于沟通范围和状态，不提供历史回滚。
+[GitHub 仓库](https://github.com/xukai5235/DemonDice) 的 main 分支保存集成版本。

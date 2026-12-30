@@ -22,6 +22,11 @@ if not exist "%PROJECT%\project.godot" (
     echo 找不到工程文件 "%PROJECT%\project.godot"
     goto failed
 )
+if not defined MODE (
+    echo 正在检查并导入游戏资源...
+    start "" /wait "%ENGINE%" --headless --path "%PROJECT%" --import
+    if errorlevel 1 goto failed
+)
 start "" "%ENGINE%" --path "%PROJECT%" %MODE%
 if errorlevel 1 goto failed
 popd

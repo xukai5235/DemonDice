@@ -17,6 +17,8 @@ if (-not $Godot) {
 if (-not $Godot) { throw 'Set GODOT_BIN or pass -Godot with the Godot 4.8 executable path.' }
 $logs = Join-Path $root 'artifacts/logs'
 New-Item -ItemType Directory -Force -Path $logs | Out-Null
+& $Godot --headless --path $root --import --log-file (Join-Path $logs 'import.log') | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Resource import failed. See artifacts/logs/import.log' }
 
 function Invoke-EngineCheck([string]$Name, [string]$Project, [string[]]$Options, [string]$Marker) {
     $log = Join-Path $logs "$Name.log"

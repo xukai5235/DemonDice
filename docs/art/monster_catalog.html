@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>恶魔骰子 · 怪兽图鉴</title>
+<style>
+*{box-sizing:border-box}body{background:#fbf6ef;color:#19364d;margin:0;font:17px/1.65 "Microsoft YaHei",sans-serif}main{width:min(1300px,94%);margin:4vh auto}h1,h2,p{margin:0}small{color:#106f70;letter-spacing:.12em;font-weight:bold}h1{margin-bottom:22px;font-size:36px}section{display:grid;grid-template-columns:2.1fr 1fr;gap:28px}nav,article{display:flex;gap:12px;flex-wrap:wrap}nav{margin:0 0 24px}button,aside{color:inherit;background:#fffefb;border:2px solid #d8c6ae;border-radius:18px;box-shadow:0 4px #302c2414;padding:10px;font:inherit}button{cursor:pointer;font-weight:bold}button:hover,button[aria-pressed=true]{border-color:#106f70;background:#e6f8f2}nav button{padding:8px 23px}nav button[aria-pressed=true]{background:#106f70;color:white}article{display:grid;grid-template-columns:repeat(5,1fr)}article img{display:block;width:100%;aspect-ratio:1;object-fit:contain;margin:6px auto}aside{padding:22px}aside img{width:100%;height:clamp(170px,23vw,330px);object-fit:contain;border-radius:12px;margin-bottom:10px}h2{font-size:32px}p{margin-top:10px}b{color:#106f70}button:focus-visible{outline:3px solid #f5a400}
+@media(max-width:940px){section{grid-template-columns:1fr}article{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}aside{order:-1}aside img{float:left;width:38%;margin-right:18px;height:155px}aside{font-size:15px}nav button{padding:6px 10px}nav{gap:5px}}
+</style>
+<main><small>恶魔骰子　/　AETHER DICE</small><h1>怪兽图鉴</h1><nav></nav><section><article></article><aside aria-live="polite"></aside></section></main>
+<script>
+const all=[["ember_drake", "赤焰龙", "王牌", "火", "近战", "破阵", "焚城 · 攻击核心时，额外造成 3 点伤害。<br>它总在第一块石砖落稳之前就张开双翼。角尖冒出火星时，便是冲锋的信号。"], ["storm_griffin", "雷羽狮鹫", "王牌", "雷", "远程", "狙击", "高空狙击 · 与目标相距至少 3 格时，攻击力 +2。<br>雷雨前，它会飞上浮岛最高的钟楼。双翼收拢时，羽尖之间会跳起一道电弧。"], ["reef_whale", "沧浪鲸", "王牌", "水", "近战", "守护", "潮汐屏障 · 受到来自 2 格及以外的攻击时，防御 +2。<br>它在云海中游弋，偶尔托起迷航的船。传说它的长鸣能让暴风平息。"], ["grove_stag", "森芽白鹿", "精英", "木", "远程", "支援", "林间祝福 · 己方回合结束时，相邻四格的友军恢复 2 点生命。<br>鹿角上的嫩叶总朝着水源生长。沿着它的足迹走，常能找到藏在林间的泉眼。"], ["stone_rhino", "岩甲犀", "精英", "岩", "近战", "前卫", "冲锋 · 己方回合累计移动 2 格后，攻击力 +2 至回合结束。<br>它习惯把最坚硬的矿石磨进肩甲。只要它守住石桥，身后的同伴就能安心休息。"], ["cinder_fox", "炽尾狐", "精英", "火", "远程", "游击", "熔甲 · 攻击怪兽时忽略最多 2 点正防御。<br>它喜欢在暮色中留下几簇狐火。等追兵追上最后一簇，它早已绕到了另一边。"], ["tide_sprite", "潮汐灵", "小怪", "水", "远程", "辅助", "泉心 · 己方回合结束时，己方核心恢复 1 点生命。<br>潮汐灵住在清晨的露珠里。遇见口渴的旅人，它会小心地捧来一滴清水。"], ["briar_hare", "荆棘兔", "小怪", "木", "近战", "牵制", "新芽 · 己方回合结束时，自身恢复 2 点生命。<br>一只耳朵听风，另一只耳朵贴地。它能穿过最密的荆棘丛，连一瓣花都碰不落。"], ["gem_tortoise", "晶石龟", "小怪", "岩", "近战", "防守", "晶甲 · 自身防御永久 +2。<br>它把晒过太阳的晶石背回洞穴。到了寒夜，伙伴们就围在它身边取暖。"], ["bolt_cat", "闪电猫", "小怪", "雷", "近战", "突袭", "疾步 · 己方行动阶段开始时，共享移动点 +1。<br>它的尾巴会在起跑前闪一下。想要看清它的去向，最好盯着地上跳动的火花。"], ["thorn_abbey", "荆棘圣堂", "王牌", "木", "远程", "树城", "静默祷钟 · 本回合未移动时，回合末为两格内其他友军恢复 2 点生命。<br>第一声钟响时，村民在门前许愿。第二声响起，圣堂连同整条街一起消失。"], ["sand_regent", "倒悬砂皇", "王牌", "岩", "近战", "征税", "黄金贡税 · 主动攻击时，目标每装备一件道具，攻击力 +2。<br>他将陵墓翻了个面。从此，闯入者携带的每件宝物都成了自己的罪证。"], ["drum_lancer", "鸣鼓雷将", "王牌", "雷", "近战", "突袭", "三响绝袭 · 本回合累计移动至少 3 格后，主动攻击不会被反击。<br>第三面鼓响之前，敌人还能看见他的枪尖。第四面鼓从未响过。"], ["abyss_ship", "沉海号", "精英", "水", "远程", "炮击", "舷侧齐射 · 主动攻击同一行或列的目标时，攻击力 +3。<br>海难簿上只有一艘船会在沉没后继续靠港。它的船票上没有返程日期。"], ["sun_oracle", "焚日神谕", "精英", "火", "远程", "收割", "献祭余辉 · 主动击倒敌方怪兽后，自身恢复 4 点生命。<br>她用失落的太阳铸成面具。每收走一个名字，就有一片羽毛重燃。"], ["thorn_puppet", "断契人偶", "精英", "木", "近战", "驱散", "剪断契约 · 主动攻击后移除目标的 1 个 Buff，装备不受影响。<br>剪刀没有剪断提线。它剪断的是操偶师和恶魔签下的契约。"], ["rook_guard", "堡垒禁卫", "小怪", "岩", "近战", "守城", "王城壁垒 · 与己方核心相邻时，防御 +3。<br>棋手遗落的最后一枚城堡，仍在守卫一座早已无人记得的王城。"], ["violet_tome", "噬咒魔典", "小怪", "雷", "远程", "延时", "缺失终章 · 吸收的 Buff 延长 1 个己方回合。<br>它只吃咒语的最后一个音节。那些没能结束的魔法，便永远夹在书页间。"], ["tide_clock", "逆潮沙漏", "小怪", "水", "远程", "蓄力", "封存余刻 · 保留最多 3 点未用移动点，下个己方行动阶段返还。<br>每一滴向上流的海水，都是某个人没来得及迈出的那一步。"], ["fuse_imp", "引信鬼", "小怪", "火", "近战", "反扑", "临界引爆 · 生命不高于一半时，攻击力 +4。<br>它总说引信还很长。可每次笑起来，炉膛里的火就会蹿高一截。"]]
+const tabs=document.querySelector('nav'),grid=document.querySelector('article'),info=document.querySelector('aside')
+const colors={'火':'#ffe6d9','水':'#dff2ff','木':'#e1f3df','岩':'#f4e9d5','雷':'#eee6fa'}
+const ranked=[2, 11, 0, 12, 10, 1, 4, 15, 13, 3, 5, 14, 8, 16, 7, 9, 19, 6, 17, 18].map(i=>all[i])
+let selected=all.indexOf(ranked[0])
+function select(i){
+ selected=i
+ const [id,name,tier,element,reach,role,lore]=all[i]
+ for(const b of grid.children)b.setAttribute('aria-pressed',+b.value===i)
+ info.innerHTML='<img alt="'+name+'" style="background:'+colors[element]+'" src="../../assets/monsters/'+id+'.png"><small>NO. '+String(i+1).padStart(2,'0')+'　/　'+tier+'</small><h2>'+name+'</h2><b>'+element+'属性　·　'+reach+'　·　'+role+'</b><p>'+lore+'</p>'
+}
+for(const t of ['全部','王牌','精英','小怪']){
+ const tab=document.createElement('button'),items=ranked.filter(m=>t==='全部'||m[2]===t)
+ tab.textContent=t+' '+items.length
+ tab.onclick=()=>{
+  for(const el of tabs.children)el.setAttribute('aria-pressed',el===tab)
+  grid.replaceChildren()
+  for(const m of items){
+   const i=all.indexOf(m),btn=document.createElement('button')
+   btn.value=i
+   btn.innerHTML='<small>'+String(i+1).padStart(2,'0')+' · '+m[2]+'</small><img alt="" src="../../assets/monsters/'+m[0]+'.png">'+m[1]
+   btn.onclick=()=>select(i)
+   grid.append(btn)
+  }
+  select(items.includes(all[selected])?selected:all.indexOf(items[0]))
+ }
+ tabs.append(tab)
+}
+tabs.firstChild.click()
+</script></html>

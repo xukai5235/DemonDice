@@ -1,36 +1,44 @@
-# Source-only repository. Keep local art, design files and exports out of Git.
-/*
-!/.gitignore
-!/.editorconfig
-!/project.godot
-!/export_presets.cfg
-!/*.bat
-!/app/
-!/content/
-!/features/
-!/shared/
-!/tests/
-!/tools/
-!/prototypes/
-
-# Only source and project files inside these trees.
-**/*/*
-!**/*/*/
-!**/*/*.gd
-!**/*/*.gdshader
-!**/*/*.tscn
-!**/*/*.tres
-!**/*/*.gdignore
-!**/*/project.godot
-!**/*/*.ps1
-!**/*/*.py
-
+# Godot source includes .import settings and stable .uid files.
 .godot/
-__pycache__/
-*.uid
-*.import
-*.log
+.import/
 export_credentials.cfg
+*.translation
 *.tmp
+*.log
+*.blend[0-9]*
+__pycache__/
+*.py[cod]
+
+# Local builds, captures and test output. Keep Godot scan guards.
+/artifacts/*
+!/artifacts/.gdignore
+/builds/*
+!/builds/.gdignore
+*.exe
+*.pck
+*.zip
+*.msi
+*.dll
+*.apk
+*.aab
+*.app/
+
+# Authoring archives stay local. Include the source atlases used by slice_master.
+/docs/art/archive/
+/docs/art/*.png
+/docs/art/**/*.blend
+/docs/**/*.ogg
+/docs/**/*.import
+*.gitkeep
+
+# Local settings and secrets
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.keystore
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db

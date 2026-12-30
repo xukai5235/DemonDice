@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>恶魔骰子 · 棋子对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf6ef;color:#19364d;font:16px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:930px;margin:auto;padding:30px 18px}
+header,nav,section,figure{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p,figure{margin:0}h1{font-size:30px}h2{font-size:23px}a,small{color:#106f70;font-weight:bold}
+section{margin:22px 0}figure{background:#fffcf7;border:1px solid #d8c6ae;border-radius:20px;flex:1;justify-content:center;padding:16px}
+figure img{width:min(210px,45vw)}nav{justify-content:flex-start}
+button{font:inherit;border:1px solid #106f70;border-radius:12px;color:#106f70;background:white;padding:7px 15px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#106f70;color:white}
+article{overflow:auto;margin:20px 0;background:#f4ecdf;padding:22px 0;border-radius:16px}
+#board{--s:76px;display:grid;grid-template-columns:repeat(7,var(--s));width:max-content;margin:auto;background:#8899a8;gap:1px;padding:1px}
+.tile{position:relative;background:#fbf6ef;height:var(--s)}
+.own{--edge:#106f70;--top:#9ddfcb}.enemy{--edge:#b8393e;--top:#ffb2ac}
+.tile[data-team]{background:var(--top);border:2px solid #fbf6ef;border-radius:9%}
+.base{position:absolute;bottom:5%;left:7%;width:86%;height:20%;background:var(--top);border:2px solid var(--edge);border-radius:28%/48%;box-shadow:0 3px var(--edge),2px 5px 5px #19364d33}
+.tile img{position:absolute;width:100%;bottom:9%;left:0}.tile img.griffin{bottom:5%}
+svg{position:absolute;right:0;bottom:0;width:27%;background:white;border-radius:50%;box-shadow:0 1px 3px #19364d55}
+.mono img{filter:brightness(0)}.mono svg{display:none}
+strong{color:#106f70}b{color:#b8393e}
+</style>
+<main>
+<header><div><small>恶魔骰子　/　P02</small><h1>怪兽棋子对照</h1></div><a href="style_master_v1.png">查看画风母版 ↗</a></header>
+<section>
+<figure><img id="dragon" src="../../assets/monsters/ember_drake.png" alt="红身、低翼、长角"><figcaption><h2>赤焰龙</h2>近战 · 火<br>后弯角与低翼</figcaption></figure>
+<figure><img id="bird" src="../../assets/monsters/storm_griffin.png" alt="白颈、鹰喙、紫色高翼"><figcaption><h2>雷羽狮鹫</h2>远程 · 雷<br>鹰喙与高翼</figcaption></figure>
+</section>
+<nav>单格
+<button data-size="48" aria-pressed="false">48 px</button>
+<button data-size="64" aria-pressed="false">64 px</button>
+<button data-size="76" aria-pressed="true">76 px</button>
+<button id="swap">交换阵营</button><button id="silhouette" aria-pressed="false">只看剪影</button>
+</nav>
+<article><div id="board"></div></article>
+<p><strong>青绿底座 · 我方</strong>　<b>珊瑚底座 · 敌方</b>　右下角的火焰和闪电表示属性。</p>
+<p>上排对比相邻单位，下排对比同一物种的不同阵营。棋格与道路仅供看样。</p>
+</main>
+<script>
+const board=document.querySelector('#board')
+const pieces={9:'dragon',10:'bird',22:'dragon',23:'dragon',25:'bird',26:'bird'}
+let swapped=false
+function render(){
+ board.replaceChildren()
+ for(let i=0;i<35;i++){
+  const tile=document.createElement('div')
+  tile.className='tile'
+  if([8,9,10,11,12,15,19,22,23,25,26].includes(i)){
+   const team=([10,11,12,19,23,26].includes(i)!==swapped)?'enemy':'own'
+   tile.dataset.team=team
+   tile.classList.add(team)
+  }
+  if(pieces[i]){
+   const fire=pieces[i]==='dragon'
+   const pic=document.getElementById(pieces[i]).cloneNode()
+   pic.removeAttribute('id')
+   if(!fire)pic.className='griffin'
+   const path=fire?'M12 1Q14 7 18 10C26 23 4 28 4 15Q4 10 9 7L9 12Q13 9 12 1':'M12 2H21L14 10H20L5 23L9 14H4Z'
+   tile.innerHTML='<div class="base"></div><svg viewBox="0 0 24 24"><path fill="'+(fire?'#d44424':'#7945b0')+'" d="'+path+'"/></svg>'
+   tile.insertBefore(pic,tile.lastChild)
+  }
+  board.append(tile)
+ }
+}
+document.querySelectorAll('[data-size]').forEach(btn=>btn.onclick=()=>{
+ board.style.setProperty('--s',btn.dataset.size+'px')
+ document.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',el===btn))
+})
+document.querySelector('#swap').onclick=()=>{swapped=!swapped;render()}
+document.querySelector('#silhouette').onclick=e=>e.target.setAttribute('aria-pressed',board.classList.toggle('mono'))
+render()
+</script>
+</html>

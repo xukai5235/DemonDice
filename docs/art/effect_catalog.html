@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>恶魔骰子 · 道具与 Buff</title>
+<style>
+body{max-width:1180px;margin:4vh auto;padding:0 18px;background:#fbf6ef;color:#19364d;font:16px/1.65 "Microsoft YaHei",sans-serif}
+header,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}header a{color:#106f70}
+button,aside{color:inherit;background:#fffefb;border:2px solid #d8c6ae;border-radius:16px;box-shadow:0 3px #302c2414;padding:12px;font:inherit}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#e6f8f2;border-color:#106f70}
+main{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:25px;align-items:start}
+article{display:grid;grid-template-columns:repeat(auto-fit,minmax(114px,1fr));gap:12px}
+aside{padding:22px;position:sticky;top:16px}img{display:block;width:75px;margin:0 auto 6px}aside img{width:115px}aside button{width:100%;margin:5px auto}small{display:block;color:#106f70}h2{margin:6px 0}
+@media(max-width:760px){main{grid-template-columns:1fr}aside{position:static;order:-1}aside img{float:right;width:70px}}
+</style>
+<header><h1>恶魔骰子</h1><a href="monster_catalog.html">怪兽图鉴</a></header><nav></nav><main><article></article><aside></aside></main>
+<script>
+const buffs={"range": {"title": "射程", "group": "进攻", "unit": "格", "effect": "普通攻击射程增加 %d 格。", "hint": "近战怪兽也能隔格攻击。", "partner": "ember_drake"}, "power": {"title": "强攻", "group": "进攻", "unit": "点", "effect": "攻击力增加 %d 点。", "hint": "在计算目标防御前提高攻击力。", "partner": "bolt_cat"}, "armor": {"title": "铁壁", "group": "防护", "unit": "点", "effect": "防御力增加 %d 点。", "hint": "适合保护守在道路交叉口的怪兽。", "partner": "stone_rhino"}, "regen": {"title": "再生", "group": "防护", "unit": "点", "effect": "每个己方回合结束时恢复 %d 点生命。", "hint": "使用当回合首次回复，不超过生命上限。", "partner": "reef_whale"}, "combo": {"title": "连击", "group": "进攻", "unit": "次", "effect": "每个己方回合可额外普通攻击 %d 次。", "hint": "再次选中即可追击，不能解除召唤限制。", "partner": "storm_griffin"}, "haste": {"title": "迅捷", "group": "机动", "unit": "点", "effect": "下个己方回合起，每回合开始获得 %d 点移动。", "hint": "移动点由全队共享。使用当回合不扣持续时间。", "partner": "briar_hare"}, "pierce": {"title": "破甲", "group": "进攻", "unit": "点", "effect": "忽略目标最多 %d 点正防御。", "hint": "对高防御怪兽有效，无法将防御削为负数。", "partner": "thorn_puppet"}, "riposte": {"title": "反扑", "group": "进攻", "unit": "点", "effect": "反击时攻击力 +%d。", "hint": "必须存活且攻击者在射程内。", "partner": "abyss_ship"}, "siege": {"title": "攻城", "group": "进攻", "unit": "点", "effect": "攻击敌方核心时额外造成 %d 点伤害。", "hint": "对怪兽无效。", "partner": "sand_regent"}, "ward": {"title": "远护", "group": "防护", "unit": "点", "effect": "受到相距至少 2 格的攻击时防御 +%d。", "hint": "对相邻攻击无效。", "partner": "rook_guard"}, "mend": {"title": "守心", "group": "防护", "unit": "点", "effect": "每个己方回合结束时恢复 %d 点核心生命。", "hint": "拾取当轮开始恢复，核心上限 40 点。", "partner": "tide_clock"}}, items=[["lens", "鹰眼镜", "range", 2], ["bow", "星轨弓", "range", 3], ["ring", "瞄准环", "range", 1], ["stone", "磨刀石", "power", 2], ["wine", "赤焰酒", "power", 4], ["flag", "战旗", "power", 1], ["mail", "龙鳞甲", "armor", 3], ["shield", "木盾", "armor", 1], ["shell", "结晶壳", "armor", 5], ["dew", "生命露", "regen", 2], ["potion", "大药瓶", "regen", 4], ["honey", "蜂蜜", "regen", 3], ["herb", "月光草", "regen", 5], ["blades", "双刃", "combo", 1], ["claw", "风暴爪", "combo", 1], ["feather", "轻羽", "haste", 1], ["boots", "疾行靴", "haste", 3], ["drum", "战鼓", "power", 2], ["order", "军令", "power", 3], ["kit", "修理箱", "repair", 1], ["dust", "星砂", "armor", 3], ["heart", "护心石", "repair", 2], ["charm", "疾风符", "haste", 2], ["wing", "飞翼", "haste", 4]]
+const amounts={"range":1,"power":2,"armor":2,"regen":3,"combo":1,"haste":2,"pierce":3,"riposte":3,"siege":4,"ward":3,"mend":2}
+const nav=document.querySelector("nav"), grid=document.querySelector("article"), detail=document.querySelector("aside")
+function btn(parent,text,action){
+ const b=document.createElement("button");b.innerHTML=text;b.onclick=action;parent.append(b);return b
+}
+function openBook(tab,id){
+ nav.replaceChildren();grid.replaceChildren()
+ for(const choice of ["全部道具","进攻","防护","机动","Buff 图鉴"])
+  btn(nav,choice,()=>openBook(choice)).setAttribute("aria-pressed",choice===tab)
+ const isBuff=tab==="Buff 图鉴"
+ const list=isBuff?Object.entries(buffs).map(([key,b])=>[key,b.title,key]):items.filter(m=>tab==="全部道具"||(buffs[m[2]]?.group||"防护")===tab)
+ if(!id)id=list[0][0]
+ for(const [key,title,e,n] of list){
+  const b=buffs[e],group=b?.group||"防护",art='<img alt="" src="../../assets/'+(isBuff?'buffs':'items')+'/'+key+'.png">'
+  btn(grid,art+title+"<small>"+group+"</small>",()=>openBook(tab,key)).setAttribute("aria-pressed",id===key)
+  if(id!==key)continue
+  detail.innerHTML=art+"<small>"+group+"</small><h2>"+title+"</h2>"
+  if(isBuff){
+   detail.innerHTML+="<p>"+b.effect.replace("%d",amounts[e])+b.hint+"</p><p>地面增益持续两回合，每只限一个。同类效果取最高值。</p><small>普通骰展开获得 · 关联道具</small>"
+   for(const m of items.filter(m=>m[2]===e))btn(detail,m[1]+"　+"+m[3]+b.unit+" · 常驻",()=>openBook("全部道具",m[0]))
+  }else{
+   detail.innerHTML+="<p>常驻至退场 · 每只限两件</p><p>"+(b?b.effect.replace("%d",n):"己方回合结束时核心恢复 "+n+" 点生命，上限 40 点。")+"</p>"
+   if(b){
+    btn(detail,"查看 Buff · "+b.title,()=>openBook("Buff 图鉴",e))
+   }
+  }
+ }
+}
+openBook("全部道具")
+</script></html>
