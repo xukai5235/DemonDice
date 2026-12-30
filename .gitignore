@@ -1,0 +1,36 @@
+# Source-only repository. Keep local art, design files and exports out of Git.
+/*
+!/.gitignore
+!/.editorconfig
+!/project.godot
+!/export_presets.cfg
+!/*.bat
+!/app/
+!/content/
+!/features/
+!/shared/
+!/tests/
+!/tools/
+!/prototypes/
+
+# Only source and project files inside these trees.
+**/*/*
+!**/*/*/
+!**/*/*.gd
+!**/*/*.gdshader
+!**/*/*.tscn
+!**/*/*.tres
+!**/*/*.gdignore
+!**/*/project.godot
+!**/*/*.ps1
+!**/*/*.py
+
+.godot/
+__pycache__/
+*.uid
+*.import
+*.log
+export_credentials.cfg
+*.tmp
+.DS_Store
+Thumbs.db
